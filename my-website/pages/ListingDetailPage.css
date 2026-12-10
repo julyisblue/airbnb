@@ -419,6 +419,11 @@
   padding: 0;
 }
 
+.page-detail__show-original-btn:hover {
+  background: #EBEBEB;
+  color: #000000;
+}
+
 /* Description */
 .page-detail__description {
   margin-bottom: 32px;
@@ -448,7 +453,8 @@
 }
 
 .page-detail__show-more-btn:hover {
-  background: var(--color-neutral-01);
+  background: #EBEBEB;
+  color: #000000;
 }
 
 /* Divider */
@@ -822,9 +828,10 @@
 
 .page-detail__guest-fav-score {
   font-family: var(--font-type-header-22pt-semibold);
-  font-size: 22px;
+  font-size: 28px;
   font-weight: 600;
-  color: var(--color-text);
+  line-height: 1.2;
+  color: #222222;
 }
 
 .page-detail__guest-fav-stars {
@@ -845,16 +852,17 @@
 }
 
 .page-detail__guest-fav-num {
-  font-family: var(--font-type-body-copy-16pt-semibold);
-  font-size: var(--text-type-body-copy-16pt-semibold);
-  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
-  color: var(--color-text);
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #222222;
 }
 
 .page-detail__guest-fav-label {
   font-family: var(--font-type-body-copy-12pt-regular);
   font-size: var(--text-type-body-copy-12pt-regular);
-  color: var(--color-text-secondary);
+  color: #222222;
 }
 
 .page-detail__reviews-layout {
@@ -884,6 +892,11 @@
   text-decoration: underline;
   padding: 0;
   align-self: flex-start;
+}
+
+.page-detail__see-all-reviews:hover {
+  background: #EBEBEB;
+  color: #000000;
 }
 
 /* ── Inspiration ── */
