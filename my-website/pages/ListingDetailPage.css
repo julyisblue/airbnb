@@ -8,7 +8,7 @@
   background: var(--color-bg);
   min-height: 100vh;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ── Header ── */
@@ -317,7 +317,7 @@
   display: grid;
   grid-template-columns: 1fr 380px;
   gap: 80px;
-  align-items: start;
+  align-items: stretch;
 }
 
 /* Left column */
@@ -538,11 +538,12 @@
 
 /* ── Right column: sticky checkout card ── */
 .page-detail__right {
-  position: sticky;
-  top: 100px;
+  /* Outer wrapper stretches to full height of grid */
 }
 
 .page-detail__checkout-card {
+  position: sticky;
+  top: 96px;
   border: 1px solid var(--color-neutral-03);
   border-radius: var(--radius-lg);
   padding: 24px;
