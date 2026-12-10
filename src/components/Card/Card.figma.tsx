@@ -1,13 +1,42 @@
-/* @ds-generated 545bb28d084a373f — `pnpm ds:gen` 이 만든 파일입니다.
-   Figma: Card (0:5400)
-   직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import figma from "@figma/code-connect";
 import { Card } from "./Card";
 
-figma.connect(Card, "https://www.figma.com/design/SAMPLEKEY123/?node-id=0-5400", {
-  props: {
+figma.connect(
+  Card,
+  "https://www.figma.com/design/bmLerbo2pPxtdk6faNS0MK/testing-Airbnb-UI-Kit--Community---Copy-?node-id=238-2550",
+  {
+    props: {
+      variant: figma.enum("variant", {
+        default: "default",
+        discount: "discount",
+        reservation: "reservation",
+        sleep: "sleep",
+      }),
+      image: figma.string("image"),
+      location: figma.string("location"),
+      title: figma.string("title"),
+      area: figma.string("area"),
+      subtitle: figma.string("subtitle"),
+      bedInfo: figma.string("bedInfo"),
+      dates: figma.string("dates"),
+      price: figma.string("price"),
+      priceUnit: figma.string("priceUnit"),
+      originalPrice: figma.string("originalPrice"),
+      totalPrice: figma.string("totalPrice"),
+      rating: figma.string("rating"),
+      reviews: figma.string("reviews"),
+      checkIn: figma.string("checkIn"),
+      checkOut: figma.string("checkOut"),
+      guests: figma.string("guests"),
+      totalLabel: figma.string("totalLabel"),
+      totalAmount: figma.string("totalAmount"),
+    },
+    example: (props) => (
+      <Card
+        {...props}
+        rating={props.rating ? Number(props.rating) : undefined}
+        reviews={props.reviews ? Number(props.reviews) : undefined}
+      />
+    ),
   },
-  example: ({  }) => (
-    <Card  />
-  ),
-});
+);

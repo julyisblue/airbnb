@@ -6,7 +6,7 @@
   gap: calc(var(--spacing) * 2);
   border: var(--border-width-thin) solid transparent;
   border-radius: var(--radius-md);
-  font-family: var(--font-sans);
+  font-family: var(--font-type-body-copy-16pt-regular);
   font-weight: 590;
   line-height: 1;
   cursor: pointer;
@@ -94,10 +94,10 @@
   font-size: var(--text-type-body-copy-12pt-regular);
 }
 
-/* Focus state */
+/* Focus state — 4px offset matches Figma (focus buttons are 55px vs 47px default) */
 .ds-button:focus-visible {
   outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline-offset: 4px;
 }
 
 /* Disabled state */

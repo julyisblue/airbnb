@@ -1,12 +1,6 @@
-/* @ds-generated 4650abfccde1267b — `pnpm ds:gen` 이 만든 파일입니다.
-   Figma: Card (0:5400)
-   직접 고치면 다음 생성 때 충돌로 보고되고 덮어쓰지 않습니다. */
 import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "@storybook/test";
 import { Card } from "./Card";
-
-const FIGMA_URL =
-  "https://www.figma.com/design/SAMPLEKEY123/?node-id=0-5400";
 
 const meta = {
   title: "Components/Card",
@@ -14,16 +8,86 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
-    design: { type: "figma", url: FIGMA_URL },
-    docs: { description: { component: "A surface that groups related content." } },
+    docs: {
+      description: {
+        component:
+          "A card displays stay listing information. Default: stay card. Discount: Superhost badge, strikethrough pricing. Reservation: booking summary with date picker, fee breakdown, and total.",
+      },
+    },
   },
-  args: { children: "Card" },
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["default", "discount", "reservation", "sleep"],
+    },
+  },
 } satisfies Meta<typeof Card>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+  args: {
+    variant: "default",
+    location: "Groveland, California",
+    area: "Yosemite National Park",
+    dates: "Oct 23 - 28",
+    price: "$289",
+    priceUnit: "night",
+    rating: 4.91,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId("ds-card")).toBeInTheDocument();
+  },
+};
+
+export const Discount: Story = {
+  args: {
+    variant: "discount",
+    title: "Private room in San Francisco",
+    subtitle: "Private Room & Balcony-Connected to Kitchen-Living Room",
+    bedInfo: "1 queen bed",
+    dates: "Oct 23 - 28",
+    originalPrice: "$289",
+    price: "$289",
+    priceUnit: "night",
+    totalPrice: "$120 total",
+    rating: 4.91,
+    reviews: 484,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId("ds-card")).toBeInTheDocument();
+  },
+};
+
+export const Sleep: Story = {
+  args: {
+    variant: "sleep",
+    title: "Bedroom 2",
+    bedInfo: "2 single beds",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId("ds-card")).toBeInTheDocument();
+  },
+};
+
+export const Reservation: Story = {
+  args: {
+    variant: "reservation",
+    originalPrice: "$500",
+    price: "$440",
+    priceUnit: "night",
+    rating: 4.99,
+    reviews: 337,
+    checkIn: "2/6/2023",
+    checkOut: "2/11/2023",
+    guests: "1 guest",
+    totalLabel: "Total before taxes",
+    totalAmount: "$2,400",
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-card")).toBeInTheDocument();
